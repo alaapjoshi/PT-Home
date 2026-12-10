@@ -48,7 +48,7 @@ Physical therapy depends on doing exercises correctly at home, but patients get 
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org) 20+
+- [Node.js](https://nodejs.org) with npm (a version supported by Vite 6)
 - [Arduino IDE](https://www.arduino.cc/en/software) with the Adafruit nRF52 board package ([setup guide](https://learn.adafruit.com/bluefruit-nrf52-feather-learning-guide/arduino-bsp-setup))
 - Chrome or Edge. Safari and Firefox do not support Web Bluetooth.
 - Hardware: an [Adafruit Feather nRF52832](https://www.adafruit.com/product/3406), two 3.3V-compatible MPU6050 breakouts, a breadboard, jumper wires, and optionally a LiPo battery.
@@ -68,8 +68,8 @@ Keep everything at 3.3V. Never put 5V on the Feather's pins.
 ### Installation
 
 ~~~bash
-git clone https://github.com/alaapjoshi/PT-Home.git
-cd PT-Home/web
+git clone https://github.com/alaapjoshi/rehab-tracker.git
+cd rehab-tracker/web
 npm install
 ~~~
 
@@ -98,7 +98,7 @@ Open http://127.0.0.1:5173 in Chrome or Edge, then:
 ## Project Structure
 
 ~~~text
-PT-Home/
+rehab-tracker/
   firmware/
     firmware.ino               # Arduino sketch: reads both IMUs, streams CSV over BLE
   web/
@@ -143,7 +143,7 @@ Accelerometer values are in g and gyroscope values in degrees per second. The fi
 
 ## Author
 
-**Alaap Joshi** - Computer Science + Cognitive Science, Rutgers University-New Brunswick
+**Alaap Joshi** - Computer Science + Data Science, Rutgers University-New Brunswick
 [GitHub](https://github.com/alaapjoshi) | [LinkedIn](https://linkedin.com/in/alaapjoshi)
 
 ## License
