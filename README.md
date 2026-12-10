@@ -25,12 +25,12 @@ Physical therapy depends on doing exercises correctly at home, but patients get 
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-1.png" alt="The web app in Chrome showing the 3D avatar, control toolbar, and live data panel" /><br /><sub>The web app: 3D avatar, controls, and live data panel</sub></td>
-    <td width="50%"><img src="docs/images/gallery-2.png" alt="Wiring diagram of two MPU6050 sensors sharing the Feather's I2C bus" /><br /><sub>Wiring: two IMUs on one I²C bus, split by the AD0 pin</sub></td>
+    <td width="50%"><img src="docs/images/gallery-1.png" alt="Screenshot of the PT @Home web app in its disconnected state, with the 3D avatar, toolbar buttons, and Live data panel showing 0.0 degrees and 0 reps" /><br /><sub>The web app before connecting: 3D avatar, toolbar, and live data panel</sub></td>
+    <td width="50%"><img src="docs/images/gallery-2.png" alt="Wiring diagram of two MPU6050 sensors sharing the Feather's power, ground, SDA, and SCL lines, with AD0 tied to GND on sensor A and 3V on sensor B" /><br /><sub>Wiring: two IMUs on one I²C bus, addresses 0x68 and 0x69 set by AD0</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/images/gallery-3.png" alt="Data pipeline from sensors through the Feather and Web Bluetooth to the 3D avatar" /><br /><sub>Data pipeline and the BLE packet format</sub></td>
-    <td width="50%"><img src="docs/images/gallery-4.png" alt="Three steps: complementary filter, relative angle, and hysteresis rep counting" /><br /><sub>How the angle and reps are computed</sub></td>
+    <td width="50%"><img src="docs/images/gallery-3.png" alt="Five-stage pipeline from two MPU6050 sensors through the Feather and Web Bluetooth to sensor fusion and the 3D avatar, with the 13-value BLE packet format below" /><br /><sub>Sensor-to-screen pipeline at 20 Hz and the BLE packet format</sub></td>
+    <td width="50%"><img src="docs/images/gallery-4.png" alt="Three cards: complementary filter formula, relative angle formula, and a rep counting plot with 65 degree count and 25 degree re-arm lines" /><br /><sub>The three steps that turn sensor data into an angle and a rep count</sub></td>
   </tr>
 </table>
 
@@ -102,12 +102,17 @@ rehab-tracker/
   firmware/
     firmware.ino               # Arduino sketch: reads both IMUs, streams CSV over BLE
   web/
+    index.html                 # Vite entry page
+    package.json               # dependencies and npm scripts
+    vite.config.js             # Vite config
     src/
       App.jsx                  # BLE connection, rep counter, recording, UI
       components/Avatar.jsx    # 3D body and scene (React Three Fiber)
       lib/sensorFusion.js      # BLE UUIDs and the complementary filter
       main.jsx                 # React entry point
+      style.css                # app styles
   docs/images/                 # README images and their HTML sources
+  LICENSE
 ~~~
 
 ## How It Works
@@ -131,7 +136,7 @@ millis,ax1,ay1,az1,gx1,gy1,gz1,ax2,ay2,az2,gx2,gy2,gz2
 Accelerometer values are in g and gyroscope values in degrees per second. The firmware sends raw data only; all the math runs in the browser:
 
 1. **Fuse each sensor.** A 98/2 complementary filter blends the integrated gyroscope rate, which is smooth but drifts, with the accelerometer's pitch, which is noisy but stable.
-2. **Compare the two.** The joint angle is the difference between the two sensors' pitches, minus the baseline captured at calibration, clamped to 0–145°.
+2. **Compare the two.** The joint angle is the difference between the two sensors' pitches, minus the baseline captured at calibration, as an absolute value clamped to 0–145°.
 3. **Count reps.** A rep counts when the angle passes 65°. The counter re-arms only after the angle drops below 25°, so small wobbles near one threshold are ignored.
 
 ## Future Improvements
