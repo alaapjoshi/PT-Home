@@ -1,0 +1,27 @@
+{
+  "title": "PT @Home",
+  "eyebrow": "Wearable prototype",
+  "tagline": "See how your arm or leg bends during physical therapy at home.",
+  "chips": [
+    "React",
+    "Three.js",
+    "Web Bluetooth",
+    "Arduino"
+  ],
+  "accent": "#55C6ED",
+  "stats": [
+    [
+      "2",
+      "Motion sensors"
+    ],
+    [
+      "20 Hz",
+      "Target sample rate"
+    ],
+    [
+      "12,000",
+      "Samples per recording buffer"
+    ]
+  ],
+  "shot": "/Users/alaapjoshi/Developer/readme-redo/PT-Home/docs/images/src/screens/desktop.png"
+}
